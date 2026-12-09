@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aaditya Karn — Hello, World.</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'system-ui', '-apple-system', 'sans-serif'],
+            display: ['"Space Grotesk"', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', 'monospace'],
+          },
+          colors: {
+            paper: 'var(--bg)',
+            cream: 'var(--bg-soft)',
+            card: 'var(--card)',
+            steel: 'var(--steel)',
+            ink: 'var(--text)',
+            muted: 'var(--muted)',
+            accent: {
+              DEFAULT: 'var(--accent)',
+              soft: 'var(--accent-soft)',
+            },
+            cobalt: {
+              DEFAULT: 'var(--accent-2)',
+              soft: 'var(--accent-2-soft)',
+            },
+            sage: {
+              DEFAULT: '#6EE7B7',
+              soft: 'rgba(110, 231, 183, 0.12)',
+            },
+          },
+        },
+      },
+    };
+  </script>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dev-grid antialiased selection:bg-[#4A5C6A]/40 selection:text-white">
+  <!-- Custom Cursor Follower -->
+  <div id="cursor-dot" class="cursor-dot" aria-hidden="true"></div>
+  <div id="cursor-ring" class="cursor-ring" aria-hidden="true"></div>
+
+  <!-- Header / Navigation -->
+  <header class="sticky top-0 z-50 border-b border-[var(--border)]/55 bg-paper/85 backdrop-blur-md">
+    <div class="mx-auto flex max-w-6xl items-center justify-between px-4 py-3.5 sm:px-6">
+      <a href="#top" class="anchor-nav group flex min-h-[44px] items-center gap-2.5 text-base font-bold tracking-tight text-ink">
+        <span class="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border)] bg-cream font-mono text-sm font-bold text-ink transition-transform duration-300 group-hover:border-ink group-hover:bg-ink group-hover:text-paper">
+          &lt;AK/&gt;
+        </span>
+        <span class="font-display font-bold tracking-tight">Aaditya Karn</span>
+      </a>
+
+      <nav class="hidden items-center gap-7 text-sm font-medium text-muted md:flex" aria-label="Primary navigation">
+        <a href="#about" class="anchor-nav nav-underline flex min-h-[44px] items-center transition-colors hover:text-ink" data-section="about">About</a>
+        <a href="#hobbies" class="anchor-nav nav-underline flex min-h-[44px] items-center transition-colors hover:text-ink" data-section="hobbies">Hobbies</a>
+        <a href="#learning" class="anchor-nav nav-underline flex min-h-[44px] items-center transition-colors hover:text-ink" data-section="learning">Focus &amp; Roadmap</a>
+        <a href="#contact" class="anchor-nav nav-underline flex min-h-[44px] items-center transition-colors hover:text-ink" data-section="contact">Contact</a>
+        <a
+          href="mailto:aadityakarn1o8@gmail.com?subject=Portfolio%20Inquiry"
+          class="magnetic-btn connect-card inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-ink px-5 py-2 text-sm font-semibold text-paper hover:bg-white focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-paper"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+          Contact Me
+        </a>
+      </nav>
+
+      <button
+        id="mobile-menu-btn"
+        type="button"
+        class="inline-flex min-h-[44px] min-w-[44px] items-center justify-center rounded-lg border border-[var(--border)] bg-cream text-ink transition hover:border-ink md:hidden"
+        aria-label="Toggle navigation menu"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+      >
+        <svg id="menu-icon-open" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="4" x2="20" y1="12" y2="12"></line>
+          <line x1="4" x2="20" y1="6" y2="6"></line>
+          <line x1="4" x2="20" y1="18" y2="18"></line>
+        </svg>
+        <svg id="menu-icon-close" class="hidden h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+    </div>
+
+    <!-- Mobile Menu -->
+    <div id="mobile-menu" class="hidden border-t border-[var(--border)] bg-cream px-4 py-4 md:hidden">
+      <div class="flex flex-col gap-2 text-sm font-medium text-ink">
+        <a href="#about" class="anchor-nav mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 hover:bg-card">About</a>
+        <a href="#hobbies" class="anchor-nav mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 hover:bg-card">Hobbies</a>
+        <a href="#learning" class="anchor-nav mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 hover:bg-card">Focus &amp; Roadmap</a>
+        <a href="#contact" class="anchor-nav mobile-nav-link flex min-h-[44px] items-center rounded-lg px-3 hover:bg-card">Contact</a>
+        <a
+          href="mailto:aadityakarn1o8@gmail.com?subject=Portfolio%20Inquiry"
+          class="mt-1 inline-flex min-h-[44px] items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-paper transition hover:bg-white"
+        >
+          Contact Me
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- FIRST SCREEN: Minimalist Hello World + Handwritten/Typed Name + Among Us Space Intro -->
+    <section class="theme-section relative isolate flex min-h-[90svh] flex-col justify-between overflow-hidden py-10 sm:py-14">
+      <!-- Among Us Space Sky Background -->
+      <img
+        src="assets/sky_among_us.jpg"
+        alt=""
+        aria-hidden="true"
+        class="hero-sky-bg pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+      />
+      <div class="hero-photo-scrim pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
+      <canvas id="hero-webgl-canvas" class="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
+      <canvas id="shooting-stars-canvas" class="pointer-events-none absolute inset-0 -z-10 h-full w-full" aria-hidden="true"></canvas>
+
+      <!-- Top-of-hero spacer / Greeting Fidget -->
+      <div class="mx-auto flex w-full max-w-6xl items-center justify-between px-4 sm:px-6">
+        <button
+          id="greeting-fidget"
+          type="button"
+          aria-label="Interactive greeting widget"
+          class="group inline-flex min-h-[38px] items-center gap-2 rounded-full border border-[var(--border)] bg-cream/80 px-3.5 py-1.5 text-xs font-medium text-ink backdrop-blur-md transition hover:border-ink"
+        >
+          <span id="fidget-icon" class="inline-flex h-5 w-5 items-center justify-center rounded-full bg-card text-ink">
+            <svg class="fidget-wave h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"></path>
+              <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"></path>
+              <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"></path>
+              <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"></path>
+            </svg>
+          </span>
+          <span id="fidget-greeting-text" class="font-mono text-[11px]">Welcome to my page!</span>
+        </button>
+
+        <span class="hidden rounded-full border border-[var(--border)] bg-cream/70 px-3 py-1 font-mono text-[11px] text-muted backdrop-blur-md sm:inline-flex">
+          &bull; stargazing
+        </span>
+      </div>
+
+      <!-- Center: Pure Minimal Large Intro + Among Us Space Crewmate & Laptop -->
+      <div class="mx-auto my-auto w-full max-w-6xl px-4 py-8 sm:px-6">
+        <div class="responsive-grid-collapse grid items-center gap-10 lg:grid-cols-12">
+          <!-- Left: Hello World + Name Being Written -->
+          <div class="lg:col-span-7">
+            <p class="font-mono text-sm font-medium tracking-wider text-muted sm:text-base">
+              &gt; Hello, World.
+            </p>
+            <h1 class="fluid-hero-title mt-3 font-display font-bold text-white" aria-label="Aaditya Karn">
+              <span id="typed-name">Aaditya Karn</span><span class="typing-cursor" aria-hidden="true"></span>
+            </h1>
+          </div>
+
+          <!-- Right: Low-Contrast Small Person + Fidget Laptop Revolving in Space -->
+          <div class="relative flex items-center justify-center lg:col-span-5" aria-hidden="true">
+            <div class="relative h-56 w-full max-w-xs sm:h-64">
+              <!-- Small Low-Contrast Space Person -->
+              <div class="space-crewmate absolute left-6 top-6 opacity-55">
+                <svg class="h-20 w-20 sm:h-24 sm:w-24" viewBox="0 0 160 160" fill="none">
+                  <rect x="30" y="56" width="24" height="52" rx="10" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="3" />
+                  <path d="M50 56 C50 32, 108 32, 108 56 L108 112 C108 120, 100 124, 92 124 L86 124 L86 106 L74 106 L74 124 L66 124 C56 124, 50 120, 50 112 Z" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="3" />
+                  <rect x="66" y="46" width="44" height="24" rx="12" fill="#333333" stroke="#6B6B6B" stroke-width="2.5" />
+                  <rect x="74" y="51" width="18" height="6" rx="3" fill="#D9D9D9" opacity="0.35" />
+                </svg>
+              </div>
+
+              <!-- Small Low-Contrast Fidget Laptop -->
+              <div class="space-laptop-hero absolute bottom-6 right-6 opacity-50">
+                <svg class="h-14 w-16 sm:h-16 sm:w-20" viewBox="0 0 120 100" fill="none">
+                  <rect x="20" y="16" width="76" height="48" rx="6" fill="#0B0B0B" stroke="#6B6B6B" stroke-width="2.5" />
+                  <line x1="30" y1="30" x2="56" y2="30" stroke="#6B6B6B" stroke-width="2.5" stroke-linecap="round" />
+                  <line x1="30" y1="39" x2="72" y2="39" stroke="#D9D9D9" opacity="0.5" stroke-width="2.5" stroke-linecap="round" />
+                  <path d="M12 66 L104 66 L112 78 C113 80 111 82 108 82 L8 82 C5 82 3 80 4 78 Z" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="2.5" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bottom of First Screen: Minimal 4 Social Links + Scroll Cue -->
+      <div class="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 sm:px-6">
+        <div class="social-dock flex flex-wrap items-center gap-2.5">
+          <a
+            href="https://github.com/aaditya-karn"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="GitHub profile of Aaditya Karn"
+            class="social-dock-item connect-card inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-cream/75 px-3.5 py-2 text-xs font-semibold text-ink backdrop-blur-md hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+              <path d="M9 18c-4.51 2-5-2-7-2"></path>
+            </svg>
+            <span>GitHub</span>
+          </a>
+
+          <a
+            href="https://www.linkedin.com/in/aaditya-k-1a58b136b/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="LinkedIn profile of Aaditya Karn"
+            class="social-dock-item connect-card inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-cream/75 px-3.5 py-2 text-xs font-semibold text-ink backdrop-blur-md hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+              <rect width="4" height="12" x="2" y="9"></rect>
+              <circle cx="4" cy="4" r="2"></circle>
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+
+          <a
+            href="https://www.instagram.com/aadii.ttyya/"
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Instagram profile of Aaditya Karn"
+            class="social-dock-item connect-card inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-cream/75 px-3.5 py-2 text-xs font-semibold text-ink backdrop-blur-md hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+              <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+              <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+            </svg>
+            <span>Instagram</span>
+          </a>
+
+          <a
+            href="mailto:aadityakarn1o8@gmail.com?subject=Portfolio%20Inquiry"
+            aria-label="Email Aaditya Karn at aadityakarn1o8@gmail.com"
+            class="social-dock-item connect-card inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-[var(--border)] bg-cream/75 px-3.5 py-2 text-xs font-semibold text-ink backdrop-blur-md hover:border-ink hover:bg-ink hover:text-paper"
+          >
+            <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+            </svg>
+            <span>Email</span>
+          </a>
+        </div>
+
+        <a href="#about" class="anchor-nav inline-flex min-h-[44px] items-center gap-2 font-mono text-xs text-muted transition hover:text-ink">
+          <span>scroll down</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- About Section (with aaditya.config.json + Floating Space Laptop) -->
+    <section id="about" class="theme-section overflow-hidden">
+      <!-- Floating Space Laptop #1 -->
+      <div class="space-laptop-floater pointer-events-none absolute right-6 top-10 hidden opacity-25 lg:block" aria-hidden="true">
+        <svg class="h-20 w-24" viewBox="0 0 120 100" fill="none">
+          <rect x="20" y="16" width="76" height="48" rx="6" fill="#0B0B0B" stroke="#6B6B6B" stroke-width="2.5" />
+          <line x1="30" y1="32" x2="62" y2="32" stroke="#6B6B6B" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="30" y1="42" x2="72" y2="42" stroke="#333333" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 66 L104 66 L112 78 C113 80 111 82 108 82 L8 82 C5 82 3 80 4 78 Z" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <span class="section-tag font-mono text-xs font-semibold uppercase tracking-widest">01 // About</span>
+            <h2 class="fluid-section-title mt-2 font-display font-bold text-white">
+              Engineering from first principles.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-muted">
+            Currently pursuing Computer Engineering &bull; Aspiring Developer.
+          </p>
+        </div>
+
+        <div class="responsive-grid-collapse grid gap-6 md:grid-cols-12">
+          <!-- Left: Story + Open To -->
+          <div class="space-y-4 md:col-span-7">
+            <div class="reveal tilt-card theme-card p-6 sm:p-8">
+              <div class="tilt-overlay"></div>
+              <div class="relative z-10">
+                <span class="inline-block rounded-md bg-accent-soft px-3 py-1 font-mono text-xs font-semibold text-ink">
+                  overview.md
+                </span>
+                <p class="mt-4 text-base leading-relaxed text-ink sm:text-lg">
+                  I'm <strong class="font-semibold text-white">Aaditya Karn</strong>, pursuing <strong class="font-semibold text-white">Computer Engineering</strong> with a drive to understand how software and hardware fit together—from logic gates and memory to responsive applications.
+                </p>
+                <p class="mt-4 text-sm leading-relaxed text-muted sm:text-base">
+                  I don't have completed public projects to showcase yet, and I prefer being transparent about that. Right now I'm investing deeply in problem-solving, systems knowledge, and clean code habits so my upcoming builds are rock-solid—while unwinding with night and travel photography.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: aaditya.config.json Card -->
+          <div class="reveal tilt-card theme-card p-6 sm:p-7 md:col-span-5" style="transition-delay: 100ms;">
+            <div class="tilt-overlay"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between border-b border-[var(--border)]/60 pb-3.5">
+                <div class="flex items-center gap-2">
+                  <span class="h-2.5 w-2.5 rounded-full bg-steel"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-muted"></span>
+                  <span class="h-2.5 w-2.5 rounded-full bg-ink"></span>
+                </div>
+                <span class="font-mono text-xs text-muted">aaditya.config.json</span>
+              </div>
+
+              <div class="mt-4 space-y-2.5 font-mono text-xs sm:text-sm">
+                <div class="config-row flex items-start justify-between gap-3 rounded-lg bg-paper/60 px-3.5 py-2.5">
+                  <span class="text-muted">developer</span>
+                  <span class="text-right font-semibold text-white">"Aaditya Karn"</span>
+                </div>
+                <div class="config-row flex items-start justify-between gap-3 rounded-lg bg-paper/60 px-3.5 py-2.5">
+                  <span class="text-muted">discipline</span>
+                  <span class="text-right font-semibold text-ink">"Computer Engineering"</span>
+                </div>
+                <div class="config-row flex items-start justify-between gap-3 rounded-lg bg-paper/60 px-3.5 py-2.5">
+                  <span class="text-muted">projects</span>
+                  <span class="text-right font-semibold text-muted">"0 shipped (building)"</span>
+                </div>
+                <div class="config-row flex items-start justify-between gap-3 rounded-lg bg-paper/60 px-3.5 py-2.5">
+                  <span class="text-muted">craft</span>
+                  <span class="text-right font-semibold text-sage">"code + photography"</span>
+                </div>
+              </div>
+
+              <div class="mt-4 flex items-center justify-between gap-3 rounded-xl border border-[var(--border)]/60 bg-paper/70 p-3">
+                <div class="min-w-0">
+                  <p class="font-mono text-[10px] font-semibold uppercase tracking-wider text-muted">Direct Ping</p>
+                  <a href="mailto:aadityakarn1o8@gmail.com" class="inline-flex min-h-[32px] items-center truncate text-xs font-semibold text-ink underline decoration-[var(--border)] underline-offset-2 hover:text-white">
+                    aadityakarn1o8@gmail.com
+                  </a>
+                </div>
+                <a
+                  href="mailto:aadityakarn1o8@gmail.com?subject=Portfolio%20Inquiry"
+                  aria-label="Send email to aadityakarn1o8@gmail.com"
+                  class="connect-card flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-ink text-paper hover:bg-white"
+                >
+                  <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M5 12h14"></path>
+                    <path d="m12 5 7 7-7 7"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Hobbies Album Section (Compact, well-proportioned photo album + Floating Space Laptop) -->
+    <section id="hobbies" class="theme-section overflow-hidden bg-cream/65">
+      <!-- Floating Space Laptop #2 -->
+      <div class="space-laptop-floater pointer-events-none absolute -left-4 bottom-12 hidden opacity-20 lg:block" style="animation-delay: -3s;" aria-hidden="true">
+        <svg class="h-24 w-28" viewBox="0 0 120 100" fill="none">
+          <rect x="20" y="16" width="76" height="48" rx="6" fill="#0B0B0B" stroke="#6B6B6B" stroke-width="2.5" />
+          <line x1="30" y1="30" x2="56" y2="30" stroke="#9BA8AB" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="30" y1="40" x2="70" y2="40" stroke="#6B6B6B" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 66 L104 66 L112 78 C113 80 111 82 108 82 L8 82 C5 82 3 80 4 78 Z" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="section-tag font-mono text-xs font-semibold uppercase tracking-widest">02 // Hobbies</span>
+            <h2 class="fluid-section-title mt-2 font-display font-bold text-white">
+              Off the keyboard.
+            </h2>
+          </div>
+          <p class="max-w-md text-sm text-muted">
+            When I step away from code and coursework, I enjoy casual photography—collecting quiet nightscapes, travel scenery, and street frames in a small visual album.
+          </p>
+        </div>
+
+        <div class="responsive-grid-collapse highlight-grid grid grid-cols-3 gap-5">
+          <!-- Album Photo 1 -->
+          <button
+            type="button"
+            data-lightbox-src="assets/street_enfield.jpg"
+            data-lightbox-title="Midnight Street Frame"
+            data-lightbox-caption="Classic Royal Enfield parked against an urban graffiti wall under warm streetlamp glow."
+            class="reveal photo-frame tilt-card theme-card group flex flex-col overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-ink"
+            aria-label="Open Midnight Street Frame photo in album viewer"
+          >
+            <div class="tilt-overlay z-10"></div>
+            <div class="aspect-[4/3] w-full overflow-hidden bg-paper">
+              <img
+                src="assets/street_enfield.jpg"
+                alt="Black Royal Enfield motorcycle parked in front of a painted graffiti wall at night"
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Frame 01 &bull; Street</span>
+                <span class="photo-view-hint font-mono text-[10px] text-muted">View frame &#8599;</span>
+              </div>
+              <h3 class="mt-1.5 font-display text-base font-bold text-white">Midnight Street Frame</h3>
+              <p class="mt-1 text-xs text-muted">Royal Enfield &amp; urban wall texture</p>
+            </div>
+          </button>
+
+          <!-- Album Photo 2 -->
+          <button
+            type="button"
+            data-lightbox-src="assets/hero_mountains.jpg"
+            data-lightbox-title="Himalayan Twilight &amp; Lake Lights"
+            data-lightbox-caption="Snow-dusted peaks above the valley and warm lakeside reflections under a starry night sky."
+            class="reveal photo-frame tilt-card theme-card group flex flex-col overflow-hidden text-left focus:outline-none focus:ring-2 focus:ring-ink"
+            style="transition-delay: 80ms;"
+            aria-label="Open Himalayan Twilight photo in album viewer"
+          >
+            <div class="tilt-overlay z-10"></div>
+            <div class="aspect-[4/3] w-full overflow-hidden bg-paper">
+              <img
+                src="assets/hero_mountains.jpg"
+                alt="Nighttime view of snow-capped mountain peaks and city lights reflecting on a calm lake"
+                class="h-full w-full object-cover object-center"
+              />
+            </div>
+            <div class="p-4">
+              <div class="flex items-center justify-between">
+                <span class="font-mono text-[10px] uppercase tracking-wider text-muted">Frame 02 &bull; Landscape</span>
+                <span class="photo-view-hint font-mono text-[10px] text-muted">View frame &#8599;</span>
+              </div>
+              <h3 class="mt-1.5 font-display text-base font-bold text-white">Himalayan Twilight</h3>
+              <p class="mt-1 text-xs text-muted">High peaks &amp; calm water reflections</p>
+            </div>
+          </button>
+
+          <!-- Album Slot 3: Both Instagram Accounts -->
+          <div class="reveal tilt-card theme-card-soft flex flex-col justify-between border-dashed p-5" style="transition-delay: 160ms;">
+            <div class="tilt-overlay"></div>
+            <div class="relative z-10">
+              <span class="inline-flex items-center gap-1.5 rounded-md bg-paper/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
+                Album &bull; Growing
+              </span>
+              <h3 class="mt-4 font-display text-lg font-bold text-white">More frames coming soon</h3>
+              <p class="mt-2 text-xs leading-relaxed text-muted">
+                I share travel scenery and nature shots on my film page, plus everyday moments on my personal account.
+              </p>
+            </div>
+            <div class="relative z-10 mt-5 space-y-2.5 border-t border-[var(--border)]/60 pt-4">
+              <a
+                href="https://www.instagram.com/sol.filmss/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Travel and nature photography Instagram @sol.filmss"
+                class="connect-card inline-flex min-h-[44px] w-full items-center justify-between rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-paper hover:bg-white"
+              >
+                <span>@sol.filmss &bull; Travel &amp; Nature</span>
+                <span class="connect-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+              <a
+                href="https://www.instagram.com/aadii.ttyya/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Personal Instagram @aadii.ttyya"
+                class="connect-card inline-flex min-h-[44px] w-full items-center justify-between rounded-lg border border-[var(--border)] bg-paper/60 px-4 py-2 text-xs font-semibold text-ink hover:border-ink hover:bg-card"
+              >
+                <span>@aadii.ttyya &bull; Personal</span>
+                <span class="connect-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Focus, Learning & Projects Grid -->
+    <section id="learning" class="theme-section overflow-hidden">
+      <!-- Floating Space Laptop #3 -->
+      <div class="space-laptop-floater pointer-events-none absolute right-8 bottom-16 hidden opacity-20 lg:block" style="animation-delay: -5s;" aria-hidden="true">
+        <svg class="h-20 w-24" viewBox="0 0 120 100" fill="none">
+          <rect x="20" y="16" width="76" height="48" rx="6" fill="#0B0B0B" stroke="#6B6B6B" stroke-width="2.5" />
+          <line x1="30" y1="30" x2="60" y2="30" stroke="#6B6B6B" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="30" y1="42" x2="50" y2="42" stroke="#333333" stroke-width="2.5" stroke-linecap="round" />
+          <path d="M12 66 L104 66 L112 78 C113 80 111 82 108 82 L8 82 C5 82 3 80 4 78 Z" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="2.5" />
+        </svg>
+      </div>
+
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span class="section-tag font-mono text-xs font-semibold uppercase tracking-widest">03 // Focus &amp; Projects</span>
+            <h2 class="fluid-section-title mt-2 font-display font-bold text-white">
+              Current stack &amp; roadmap.
+            </h2>
+          </div>
+          <a
+            href="https://github.com/aaditya-karn"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="connect-card inline-flex min-h-[44px] items-center gap-2 self-start rounded-lg border border-[var(--border)] bg-cream px-4 py-2 font-mono text-xs font-semibold text-ink hover:border-ink sm:self-auto"
+          >
+            <span>github.com/aaditya-karn</span>
+            <span class="connect-arrow" aria-hidden="true">&#8599;</span>
+          </a>
+        </div>
+
+        <div class="responsive-grid-collapse highlight-grid mt-8 grid grid-cols-3 gap-5">
+          <article class="reveal tilt-card theme-card flex flex-col justify-between p-6">
+            <div class="tilt-overlay"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="rounded-md bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">Track 01</span>
+                <span class="font-mono text-xs text-muted">Active</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">Programming &amp; Logic</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Practicing structured problem-solving, data structures, and clean code habits before shipping my first repositories.
+              </p>
+            </div>
+            <div class="relative z-10 mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border)]/60 pt-4">
+              <span class="tag-chip rounded-md border border-transparent bg-paper/70 px-2.5 py-1 font-mono text-[11px] text-ink">Algorithms</span>
+              <span class="tag-chip rounded-md border border-transparent bg-paper/70 px-2.5 py-1 font-mono text-[11px] text-ink">Data Structures</span>
+            </div>
+          </article>
+
+          <article class="reveal tilt-card theme-card flex flex-col justify-between p-6" style="transition-delay: 80ms;">
+            <div class="tilt-overlay"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="rounded-md bg-accent-soft px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">Track 02</span>
+                <span class="font-mono text-xs text-muted">Active</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">Computer Systems</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                Exploring digital logic, processor architecture, and how hardware executes software instructions under the hood.
+              </p>
+            </div>
+            <div class="relative z-10 mt-5 flex flex-wrap gap-1.5 border-t border-[var(--border)]/60 pt-4">
+              <span class="tag-chip rounded-md border border-transparent bg-paper/70 px-2.5 py-1 font-mono text-[11px] text-ink">Digital Logic</span>
+              <span class="tag-chip rounded-md border border-transparent bg-paper/70 px-2.5 py-1 font-mono text-[11px] text-ink">Architecture</span>
+            </div>
+          </article>
+
+          <article class="reveal tilt-card theme-card-soft flex flex-col justify-between border-dashed p-6" style="transition-delay: 160ms;">
+            <div class="tilt-overlay"></div>
+            <div class="relative z-10">
+              <div class="flex items-center justify-between">
+                <span class="inline-flex items-center gap-1.5 rounded-md bg-paper/70 px-2.5 py-1 font-mono text-[11px] font-semibold text-ink">
+                  <span class="h-2 w-2 rounded-full bg-sage"></span>
+                  0 Projects Yet
+                </span>
+                <span class="font-mono text-xs text-muted">In Progress</span>
+              </div>
+              <h3 class="mt-4 font-display text-xl font-bold text-white">First Builds Loading</h3>
+              <p class="mt-2 text-sm leading-relaxed text-muted">
+                I don't have any completed projects right now—and I'd rather be honest than show filler. Watch my GitHub as my first builds land.
+              </p>
+            </div>
+            <div class="relative z-10 mt-5 border-t border-[var(--border)]/60 pt-4">
+              <a
+                href="https://github.com/aaditya-karn"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="connect-card inline-flex min-h-[44px] w-full items-center justify-between rounded-lg bg-ink px-4 py-2 text-xs font-semibold text-paper hover:bg-white"
+              >
+                <span>Visit My GitHub</span>
+                <span class="connect-arrow" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </article>
+        </div>
+
+        <!-- Interactive Focus & Learning Explorer -->
+        <div class="reveal theme-card mt-6 p-6 sm:p-8">
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">
+            Select a track to inspect current focus
+          </p>
+          <div class="mt-4 flex flex-wrap gap-2" role="tablist" aria-label="Learning focus areas">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              data-tab="programming"
+              class="focus-tab min-h-[44px] rounded-lg bg-ink px-4 py-2 font-mono text-xs font-semibold text-paper transition sm:text-sm"
+            >
+              01. Programming &amp; Logic
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="systems"
+              class="focus-tab min-h-[44px] rounded-lg border border-[var(--border)] bg-paper px-4 py-2 font-mono text-xs font-semibold text-ink transition hover:border-ink sm:text-sm"
+            >
+              02. Computer Systems
+            </button>
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              data-tab="web"
+              class="focus-tab min-h-[44px] rounded-lg border border-[var(--border)] bg-paper px-4 py-2 font-mono text-xs font-semibold text-ink transition hover:border-ink sm:text-sm"
+            >
+              03. Web &amp; Git Workflows
+            </button>
+          </div>
+          <div id="tab-panel" class="mt-5 rounded-xl border border-[var(--border)]/60 bg-paper p-5 sm:p-6">
+            <div class="flex items-center justify-between gap-2">
+              <h3 id="tab-title" class="font-display text-xl font-bold text-white sm:text-2xl">
+                Programming &amp; Problem Solving
+              </h3>
+              <span id="tab-badge" class="rounded-md bg-accent-soft px-3 py-1 font-mono text-[11px] font-semibold text-ink">
+                Core Track
+              </span>
+            </div>
+            <p id="tab-desc" class="mt-3 text-sm leading-relaxed text-muted sm:text-base">
+              Building fluency in writing clean, readable code and breaking tricky problems into small, testable steps using data structures and algorithmic thinking.
+            </p>
+            <div id="tab-tags" class="mt-4 flex flex-wrap gap-2">
+              <span class="tag-chip rounded-md border border-[var(--border)]/60 bg-cream px-2.5 py-1 font-mono text-xs text-ink">Problem Solving</span>
+              <span class="tag-chip rounded-md border border-[var(--border)]/60 bg-cream px-2.5 py-1 font-mono text-xs text-ink">Data Structures</span>
+              <span class="tag-chip rounded-md border border-[var(--border)]/60 bg-cream px-2.5 py-1 font-mono text-xs text-ink">Clean Code</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="theme-section border-b-0 overflow-hidden">
+      <!-- Floating Space Person & Laptop #4 -->
+      <div class="space-crewmate pointer-events-none absolute right-10 top-12 hidden opacity-20 lg:block" aria-hidden="true">
+        <svg class="h-16 w-16" viewBox="0 0 160 160" fill="none">
+          <rect x="30" y="56" width="24" height="52" rx="10" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="3" />
+          <path d="M50 56 C50 32, 108 32, 108 56 L108 112 C108 120, 100 124, 92 124 L86 124 L86 106 L74 106 L74 124 L66 124 C56 124, 50 120, 50 112 Z" fill="#1A1A1A" stroke="#6B6B6B" stroke-width="3" />
+          <rect x="66" y="46" width="44" height="24" rx="12" fill="#333333" stroke="#6B6B6B" stroke-width="2.5" />
+        </svg>
+      </div>
+      <div class="mx-auto max-w-6xl px-4 sm:px-6">
+        <div class="reveal mb-10">
+          <span class="section-tag font-mono text-xs font-semibold uppercase tracking-widest">04 // Contact</span>
+          <h2 class="fluid-section-title mt-2 font-display font-bold text-white">
+            Get in touch.
+          </h2>
+        </div>
+
+        <div class="responsive-grid-collapse grid gap-8 lg:grid-cols-12">
+          <!-- Left Column: Direct Email & 4 Social Cards -->
+          <div class="space-y-5 lg:col-span-5">
+            <div class="reveal theme-card p-6">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-muted">Direct Email</p>
+              <a
+                href="mailto:aadityakarn1o8@gmail.com"
+                class="mt-2 inline-flex min-h-[44px] items-center gap-2 break-all text-base font-bold text-white underline decoration-[var(--border)] underline-offset-4 transition hover:text-ink sm:text-lg"
+              >
+                <svg class="h-4 w-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                aadityakarn1o8@gmail.com
+              </a>
+              <p class="mt-1 text-xs text-muted">
+                Clicking opens your default email app with my address prefilled.
+              </p>
+              <a
+                href="mailto:aadityakarn1o8@gmail.com?subject=Portfolio%20Inquiry"
+                class="magnetic-btn connect-card mt-4 inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-lg bg-ink px-4 py-2.5 text-sm font-semibold text-paper hover:bg-white"
+              >
+                <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                  <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                </svg>
+                Email Me Directly
+              </a>
+            </div>
+
+            <!-- 4 Interactive Connecting Social Tiles -->
+            <div class="reveal grid grid-cols-1 gap-3 sm:grid-cols-2" style="transition-delay: 90ms;">
+              <a
+                href="https://github.com/aaditya-karn"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="GitHub profile of Aaditya Karn"
+                class="connect-card flex min-h-[56px] items-center justify-between rounded-xl border border-[var(--border)]/60 bg-cream px-4 py-3 text-ink hover:border-ink hover:bg-ink hover:text-paper"
+              >
+                <span class="flex items-center gap-2.5 text-sm font-semibold">
+                  <span class="connect-icon-wrap">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                      <path d="M9 18c-4.51 2-5-2-7-2"></path>
+                    </svg>
+                  </span>
+                  GitHub
+                </span>
+                <span class="connect-arrow text-xs" aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a
+                href="https://www.linkedin.com/in/aaditya-k-1a58b136b/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn profile of Aaditya Karn"
+                class="connect-card flex min-h-[56px] items-center justify-between rounded-xl border border-[var(--border)]/60 bg-cream px-4 py-3 text-ink hover:border-ink hover:bg-ink hover:text-paper"
+              >
+                <span class="flex items-center gap-2.5 text-sm font-semibold">
+                  <span class="connect-icon-wrap">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                      <rect width="4" height="12" x="2" y="9"></rect>
+                      <circle cx="4" cy="4" r="2"></circle>
+                    </svg>
+                  </span>
+                  LinkedIn
+                </span>
+                <span class="connect-arrow text-xs" aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a
+                href="https://www.instagram.com/aadii.ttyya/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram profile of Aaditya Karn"
+                class="connect-card flex min-h-[56px] items-center justify-between rounded-xl border border-[var(--border)]/60 bg-cream px-4 py-3 text-ink hover:border-ink hover:bg-ink hover:text-paper"
+              >
+                <span class="flex items-center gap-2.5 text-sm font-semibold">
+                  <span class="connect-icon-wrap">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                      <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                      <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+                    </svg>
+                  </span>
+                  Instagram
+                </span>
+                <span class="connect-arrow text-xs" aria-hidden="true">&#8599;</span>
+              </a>
+
+              <a
+                href="mailto:aadityakarn1o8@gmail.com"
+                aria-label="Email Aaditya Karn at aadityakarn1o8@gmail.com"
+                class="connect-card flex min-h-[56px] items-center justify-between rounded-xl border border-[var(--border)]/60 bg-cream px-4 py-3 text-ink hover:border-ink hover:bg-ink hover:text-paper"
+              >
+                <span class="flex items-center gap-2.5 text-sm font-semibold">
+                  <span class="connect-icon-wrap">
+                    <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                      <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+                    </svg>
+                  </span>
+                  Email
+                </span>
+                <span class="connect-arrow text-xs" aria-hidden="true">&#8599;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Column: Validated Contact Form -->
+          <div class="reveal lg:col-span-7" style="transition-delay: 120ms;">
+            <div class="theme-card p-6 sm:p-8">
+              <h3 class="font-display text-2xl font-bold text-white">Send a Message</h3>
+              <p class="mt-1.5 text-xs leading-relaxed text-muted sm:text-sm">
+                Validate and prepare your message here, or email
+                <a href="mailto:aadityakarn1o8@gmail.com" class="font-semibold text-white underline decoration-[var(--border)] underline-offset-2 hover:text-ink">aadityakarn1o8@gmail.com</a>
+                directly.
+              </p>
+
+              <form id="contact-form" class="mt-6 space-y-4" novalidate>
+                <div class="grid gap-4 sm:grid-cols-2">
+                  <div>
+                    <label for="name" class="mb-1.5 block text-xs font-semibold text-ink">Your Name</label>
+                    <input
+                      id="name"
+                      name="name"
+                      type="text"
+                      autocomplete="name"
+                      placeholder="Jane Doe"
+                      class="min-h-[44px] w-full rounded-lg border border-[var(--border)]/70 bg-paper px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
+                    />
+                    <p id="name-error" class="mt-1 hidden text-xs font-medium text-rose-400" role="alert"></p>
+                  </div>
+
+                  <div>
+                    <label for="email" class="mb-1.5 block text-xs font-semibold text-ink">Your Email</label>
+                    <input
+                      id="email"
+                      name="email"
+                      type="email"
+                      autocomplete="email"
+                      placeholder="jane@example.com"
+                      class="min-h-[44px] w-full rounded-lg border border-[var(--border)]/70 bg-paper px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
+                    />
+                    <p id="email-error" class="mt-1 hidden text-xs font-medium text-rose-400" role="alert"></p>
+                  </div>
+                </div>
+
+                <div>
+                  <label for="subject" class="mb-1.5 block text-xs font-semibold text-ink">Subject</label>
+                  <input
+                    id="subject"
+                    name="subject"
+                    type="text"
+                    placeholder="Portfolio Inquiry"
+                    class="min-h-[44px] w-full rounded-lg border border-[var(--border)]/70 bg-paper px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
+                  />
+                  <p id="subject-error" class="mt-1 hidden text-xs font-medium text-rose-400" role="alert"></p>
+                </div>
+
+                <div>
+                  <label for="message" class="mb-1.5 block text-xs font-semibold text-ink">Message</label>
+                  <textarea
+                    id="message"
+                    name="message"
+                    rows="4"
+                    placeholder="Write your message here..."
+                    class="w-full resize-y rounded-lg border border-[var(--border)]/70 bg-paper px-3.5 py-2.5 text-sm text-white placeholder-slate-500 transition focus:border-ink focus:outline-none focus:ring-2 focus:ring-ink/20"
+                  ></textarea>
+                  <p id="message-error" class="mt-1 hidden text-xs font-medium text-rose-400" role="alert"></p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3 pt-1">
+                  <button
+                    type="submit"
+                    class="magnetic-btn connect-card inline-flex min-h-[46px] items-center justify-center gap-2 rounded-lg bg-ink px-6 py-2.5 text-sm font-semibold text-paper hover:bg-white focus:outline-none focus:ring-2 focus:ring-ink focus:ring-offset-2 focus:ring-offset-cream"
+                  >
+                    Prepare Message
+                  </button>
+                  <button
+                    id="reset-form-btn"
+                    type="button"
+                    class="inline-flex min-h-[46px] items-center justify-center rounded-lg border border-[var(--border)]/70 px-5 py-2.5 text-sm font-medium text-muted transition hover:border-ink hover:text-ink"
+                  >
+                    Clear
+                  </button>
+                </div>
+
+                <!-- Form Error Summary -->
+                <div id="form-error-banner" class="hidden rounded-xl border border-rose-500/40 bg-rose-500/10 p-3.5 text-xs font-medium text-rose-300" role="alert">
+                  Please fix the highlighted fields above before continuing.
+                </div>
+
+                <!-- Honest Form Success / Mailto Handoff Banner -->
+                <div id="form-success-banner" class="hidden rounded-xl border border-sage/30 bg-sage-soft p-4 text-sm text-ink" role="status">
+                  <p class="font-semibold text-sage">Message validated and ready to send!</p>
+                  <p class="mt-1 text-xs leading-relaxed text-ink">
+                    This static portfolio does not have a backend email server configured, so your message has not been sent automatically. Click below to open it in your email app, or write to
+                    <a href="mailto:aadityakarn1o8@gmail.com" class="font-semibold text-white underline">aadityakarn1o8@gmail.com</a>
+                    directly.
+                  </p>
+                  <div class="mt-3 flex flex-wrap gap-2.5">
+                    <a
+                      id="prepared-mailto-link"
+                      href="mailto:aadityakarn1o8@gmail.com?subject=Portfolio%20Inquiry"
+                      class="inline-flex min-h-[44px] items-center gap-2 rounded-lg bg-sage px-4 py-2 text-xs font-semibold text-paper transition hover:opacity-90"
+                    >
+                      Open in Email App
+                    </a>
+                    <button
+                      id="copy-message-btn"
+                      type="button"
+                      class="inline-flex min-h-[44px] items-center gap-2 rounded-lg border border-sage/40 bg-paper px-4 py-2 text-xs font-semibold text-sage transition hover:bg-cream"
+                    >
+                      Copy Message
+                    </button>
+                  </div>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal for Photography -->
+  <div id="photo-lightbox" class="fixed inset-0 z-[100] hidden items-center justify-center bg-paper/95 p-4 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="lightbox-title">
+    <div class="relative max-h-[90vh] w-full max-w-4xl overflow-hidden rounded-2xl border border-[var(--border)] bg-cream shadow-2xl">
+      <button
+        id="lightbox-close"
+        type="button"
+        class="absolute right-3 top-3 z-10 flex h-11 w-11 items-center justify-center rounded-full bg-paper/80 text-white transition hover:bg-ink hover:text-paper"
+        aria-label="Close photo viewer"
+      >
+        <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M18 6 6 18"></path>
+          <path d="m6 6 12 12"></path>
+        </svg>
+      </button>
+      <img id="lightbox-img" src="" alt="" class="max-h-[75vh] w-full bg-black object-contain" />
+      <div class="border-t border-[var(--border)]/60 px-5 py-4 text-ink">
+        <h3 id="lightbox-title" class="font-display text-lg font-bold text-white"></h3>
+        <p id="lightbox-caption" class="mt-1 text-xs text-muted"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-[var(--border)]/55 bg-cream py-10">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-6 px-4 sm:flex-row sm:px-6">
+      <div class="text-center sm:text-left">
+        <p class="font-display text-lg font-bold text-white">Aaditya Karn</p>
+        <p class="mt-1 text-xs text-muted">
+          Computer Engineering &bull; Aspiring Developer &bull;
+          <a href="mailto:aadityakarn1o8@gmail.com" class="font-medium text-ink underline decoration-[var(--border)] underline-offset-2 hover:text-white">aadityakarn1o8@gmail.com</a>
+        </p>
+      </div>
+
+      <!-- Footer Social Icons (All 4 Actual Accounts) -->
+      <div class="social-dock flex items-center gap-2.5">
+        <a
+          href="https://github.com/aaditya-karn"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="GitHub"
+          title="GitHub"
+          class="social-dock-item connect-card flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-paper text-ink hover:border-ink hover:bg-ink hover:text-paper"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+            <path d="M9 18c-4.51 2-5-2-7-2"></path>
+          </svg>
+        </a>
+
+        <a
+          href="https://www.linkedin.com/in/aaditya-k-1a58b136b/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="LinkedIn"
+          title="LinkedIn"
+          class="social-dock-item connect-card flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-paper text-ink hover:border-ink hover:bg-ink hover:text-paper"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+            <rect width="4" height="12" x="2" y="9"></rect>
+            <circle cx="4" cy="4" r="2"></circle>
+          </svg>
+        </a>
+
+        <a
+          href="https://www.instagram.com/aadii.ttyya/"
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Instagram"
+          title="Instagram"
+          class="social-dock-item connect-card flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-paper text-ink hover:border-ink hover:bg-ink hover:text-paper"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+            <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+            <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+          </svg>
+        </a>
+
+        <a
+          href="mailto:aadityakarn1o8@gmail.com"
+          aria-label="Email aadityakarn1o8@gmail.com"
+          title="Email aadityakarn1o8@gmail.com"
+          class="social-dock-item connect-card flex h-11 w-11 items-center justify-center rounded-lg border border-[var(--border)]/60 bg-paper text-ink hover:border-ink hover:bg-ink hover:text-paper"
+        >
+          <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+            <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
