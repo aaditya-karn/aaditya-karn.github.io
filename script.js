@@ -653,10 +653,10 @@
       'From: ' + nameVal + ' (' + emailVal + ')\n\n' + messageVal;
 
     lastPreparedText =
-      'To: aadityakarn1o8@gmail.com\nSubject: ' + subjectVal + '\n\n' + formattedBody;
+      'To: aadiityakarn7@gmail.com\nSubject: ' + subjectVal + '\n\n' + formattedBody;
 
     preparedMailtoLink.href =
-      'mailto:aadityakarn1o8@gmail.com?subject=' +
+      'mailto:aadiityakarn7@gmail.com?subject=' +
       encodeURIComponent(subjectVal) +
       '&body=' +
       encodeURIComponent(formattedBody);
